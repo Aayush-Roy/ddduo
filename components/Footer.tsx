@@ -57,7 +57,7 @@ export default function Footer() {
                     <a href="https://themewagon.com" target='_blank'>
                         ThemeWagon
                     </a> */}
-                    <p>ddduo.in</p>
+                    {/* <p>ddduo.in</p> */}
                     . All rights reserved.
                 </p>
             </div>

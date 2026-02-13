@@ -1,6 +1,29 @@
 import { ArrowRightIcon, PlayIcon, ZapIcon, CheckIcon } from 'lucide-react';
+import LogoLoop from "./LogoLoop";
 import { PrimaryButton, GhostButton } from './Buttons';
 import { motion } from 'framer-motion';
+// import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss } from 'react-icons/si';
+import {
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiTailwindcss,
+  SiNodedotjs,
+  SiExpress,
+  SiMongodb,
+  SiPostgresql,
+  SiMysql,
+  SiRedis,
+  SiPrisma,
+  SiDocker,
+  SiGithub,
+  SiHtml5,
+  SiCss3,
+  SiJavascript,
+  SiVercel,
+  SiRender
+} from "react-icons/si";
+
 
 export default function Hero() {
 
@@ -11,7 +34,7 @@ export default function Hero() {
     ];
 
     // const mainImageUrl = 'https://images.unsplash.com/photo-1576267423445-b2e0074d68a4?q=80&w=1600&auto=format&fit=crop';
-    const mainImageUrl = 'https://cdn.dribbble.com/userupload/46724305/file/29787e116fbc0b748f11bbe7cde169b2.png?format=webp&resize=400x300&vertical=center'
+    const mainImageUrl = 'https://cdn.dribbble.com/userupload/46724307/file/375f63e01902e32280fb4c0e3217c8f1.png?resize=1504x1128&vertical=center'
 
     const galleryStripImages = [
         'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=100',
@@ -20,12 +43,34 @@ export default function Hero() {
     ];
 
     const trustedLogosText = [
-        'Startups',
+        'Loop',
         'Scale-ups',
         'Founders',
         'Global teams',
         'Creative brands'
     ];
+   const techLogos = [
+  { node: <SiReact />, title: "React", href: "https://react.dev" },
+  { node: <SiNextdotjs />, title: "Next.js", href: "https://nextjs.org" },
+  { node: <SiTypescript />, title: "TypeScript", href: "https://www.typescriptlang.org" },
+  { node: <SiJavascript />, title: "JavaScript", href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+  { node: <SiTailwindcss />, title: "Tailwind CSS", href: "https://tailwindcss.com" },
+ 
+  { node: <SiNodedotjs />, title: "Node.js", href: "https://nodejs.org" },
+  { node: <SiExpress />, title: "Express.js", href: "https://expressjs.com" },
+
+  { node: <SiMongodb />, title: "MongoDB", href: "https://www.mongodb.com" },
+  { node: <SiPostgresql />, title: "PostgreSQL", href: "https://www.postgresql.org" },
+  { node: <SiMysql />, title: "MySQL", href: "https://www.mysql.com" },
+  { node: <SiRedis />, title: "Redis", href: "https://redis.io" },
+
+  { node: <SiPrisma />, title: "Prisma", href: "https://www.prisma.io" },
+  { node: <SiDocker />, title: "Docker", href: "https://www.docker.com" },
+
+  { node: <SiGithub />, title: "GitHub", href: "https://github.com" },
+  { node: <SiVercel />, title: "Vercel", href: "https://vercel.com" },
+  { node: <SiRender />, title: "Render", href: "https://render.com" },
+];
 
     return (
         <>
@@ -188,11 +233,25 @@ export default function Hero() {
                             </div>
                         </motion.div>
                     </div>
+                    
                 </div>
+                
             </section>
 
-            {/* LOGO MARQUEE */}
             <motion.section className="border-y border-white/6 bg-white/1 max-md:mt-10"
+                initial={{ y: 60, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1 }}
+            >
+                <div className="max-w-6xl  mx-auto px-6">
+
+                <LogoLoop  logos={techLogos}/>
+                </div>
+            </motion.section>
+
+            {/* LOGO MARQUEE */}
+            {/* <motion.section className="border-y border-white/6 bg-white/1 max-md:mt-10"
                 initial={{ y: 60, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
@@ -212,7 +271,7 @@ export default function Hero() {
                         </div>
                     </div>
                 </div>
-            </motion.section>
+            </motion.section> */}
         </>
     );
 };
