@@ -200,7 +200,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
     speed = 120,
     direction = 'left',
     width = '100%',
-    logoHeight = 28,
+    logoHeight = 40,
     gap = 32,
     pauseOnHover,
     hoverSpeed,
